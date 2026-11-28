@@ -42,6 +42,7 @@
               {{ reactflux_container_network }}
           register: reactflux_network_deletion_result
           changed_when: reactflux_container_network in reactflux_network_deletion_result.stdout
+          failed_when: reactflux_network_deletion_result.rc != 0 and 'not found' not in reactflux_network_deletion_result.stderr
 
     - name: Ensure ReactFlux path does not exist
       ansible.builtin.file:
