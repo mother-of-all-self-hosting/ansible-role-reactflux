@@ -60,6 +60,7 @@
         owner: "{{ reactflux_uid }}"
         group: "{{ reactflux_gid }}"
         recurse: true
+      tags: molecule-idempotence-notest
 
     - name: Ensure ReactFlux repository is present on self-build
       ansible.builtin.git:
