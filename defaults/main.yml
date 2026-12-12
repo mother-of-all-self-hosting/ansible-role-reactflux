@@ -18,6 +18,8 @@ reactflux_base_path: "/{{ reactflux_identifier }}"
 # literal `latest` and carries no `# renovate:` annotation for Renovate to bump.
 reactflux_version: latest
 
+reactflux_architecture: amd64
+
 reactflux_uid: ""
 reactflux_gid: ""
 
@@ -40,7 +42,7 @@ reactflux_container_image_registry_prefix: "{{ reactflux_container_image_registr
 reactflux_container_image_registry_prefix_upstream: "{{ reactflux_container_image_registry_prefix_upstream_default }}"
 reactflux_container_image_registry_prefix_upstream_default: docker.io/
 
-reactflux_container_image_self_build: false
+reactflux_container_image_self_build: "{{ true if reactflux_architecture not in ['amd64', 'arm64'] else false }}"
 reactflux_container_image_self_build_name: "electh/reactflux:{{ reactflux_container_image_self_build_repo_version }}" # the image name must be lowercase
 reactflux_container_image_self_build_repo: "https://github.com/electh/ReactFlux.git"
 reactflux_container_image_self_build_repo_version: "{{ reactflux_version if reactflux_version != 'latest' else 'main' }}"
