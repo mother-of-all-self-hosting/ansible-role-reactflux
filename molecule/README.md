@@ -61,6 +61,10 @@ Runs the pre-built `electh/reactflux` image the role pulls by default, with the 
 
 Builds the image from a checkout of ReactFlux instead of pulling one, under an image name that exists in no registry, and asserts that the build stamp in the served bundle is the commit the role's checkout is on. Leaves the Traefik labels off and asserts that none are rendered, which is the negative control for the `default` scenario's label assertions.
 
+### `default-stale-container`
+
+Tests that ReactFlux is still considered to need a restart when its configuration changed, but the service was not restarted afterwards (e.g. because a previous run failed midway).
+
 ## Running
 
 By default it is configured to run the scenarios on Ubuntu 26.04.
