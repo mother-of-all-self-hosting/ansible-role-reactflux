@@ -153,11 +153,11 @@
     reactflux_molecule_env: "{{ reactflux_container.Config.Env }}"
   ansible.builtin.assert:
     that:
-      - "'TZ=' ~ reactflux_environment_variables_tz in reactflux_molecule_env"
+      - "'TZ=' ~ reactflux_verify_timezone in reactflux_molecule_env"
       - reactflux_environment_variables_additional_variables in reactflux_molecule_env
     fail_msg: "The container's environment is {{ reactflux_molecule_env }}"
     success_msg: >-
-      The container's environment carries TZ={{ reactflux_environment_variables_tz }} and
+      The container's environment carries TZ={{ reactflux_verify_timezone }} and
       {{ reactflux_environment_variables_additional_variables }}, both rendered by templates/env.j2
 
 # The user and the capability set come from `templates/systemd/reactflux.service.j2`

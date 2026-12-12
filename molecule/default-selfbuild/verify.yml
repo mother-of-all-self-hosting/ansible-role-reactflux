@@ -26,6 +26,7 @@
   gather_facts: false
 
   vars:
+    reactflux_verify_timezone: Asia/Tokyo
     reactflux_verify_units:
       - reactflux.service
 

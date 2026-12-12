@@ -61,8 +61,11 @@ provisioner:
         reactflux_container_http_host_bind_port: 21987
         reactflux_container_http_port: 2000
 
-        # Values only templates/env.j2 could have put into the container.
-        reactflux_environment_variables_tz: Europe/Sofia
+        # Deliberately not the role's default of UTC. ReactFlux timestamps its
+        # own log lines in local time, so this becomes an observable difference
+        # in the journal rather than a value that merely sits in a file.
+        reactflux_environment_variables_tz: Asia/Tokyo
+
         reactflux_environment_variables_additional_variables: MASH_MOLECULE_SCENARIO=reactflux-default
 
         # This scenario exercises templates/labels.j2; `default-selfbuild` turns
