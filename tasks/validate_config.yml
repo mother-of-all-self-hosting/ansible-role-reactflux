@@ -23,6 +23,12 @@
     - reactflux_uid
     - reactflux_gid
 
+- name: Fail if ReactFlux architecture is not supported
+  ansible.builtin.fail:
+    msg: >-
+      Your configuration specifies a CPU architecture (`{{ reactflux_architecture }}`) which is not currently supported.
+  when: "reactflux_architecture not in ['amd64', 'arm64']"
+
 # The Caddyfile baked into the container image says `:2000` literally, so this
 # variable describes the image rather than configuring it. See the comment on it
 # in `defaults/main.yml`.
